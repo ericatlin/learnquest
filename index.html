@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>LearnQuest — 學習闖關教練</title>
+<meta name="description" content="遊戲化學習 PWA：ISO 27001、量化投資、GRC。每日 15 分鐘，技能升級不停歇。">
+<meta name="theme-color" content="#00d4aa">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LearnQuest">
+<style>
+/* ─── Design Tokens ─────────────────────────────────────────────────────── */
+:root {
+  --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.875rem);
+  --text-sm:   clamp(0.875rem, 0.8rem  + 0.35vw, 1rem);
+  --text-base: clamp(1rem,     0.95rem + 0.25vw, 1.125rem);
+  --text-lg:   clamp(1.125rem, 1rem    + 0.75vw, 1.5rem);
+  --text-xl:   clamp(1.5rem,   1.2rem  + 1.25vw, 2.25rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem;  --space-3: 0.75rem;
+  --space-4: 1rem;    --space-5: 1.25rem; --space-6: 1.5rem;
+  --space-8: 2rem;    --space-10: 2.5rem; --space-12: 3rem;
+
+  --radius-sm: 0.375rem; --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;  --radius-xl: 1rem; --radius-full: 9999px;
+  --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── Light Mode ────────────────────────────────────────────────────────── */
+:root, [data-theme="light"] {
+  --color-bg:        #f0f4f8;
+  --color-surface:   #ffffff;
+  --color-surface-2: #f8fafc;
+  --color-border:    #e2e8f0;
+  --color-text:      #1a202c;
+  --color-text-muted:#64748b;
+  --color-text-faint:#94a3b8;
+  --color-primary:   #00b4a0;
+  --color-primary-hover: #009688;
+  --color-primary-glow: rgba(0,180,160,0.25);
+  --color-success:   #10b981;
+  --color-error:     #f43f5e;
+  --color-warning:   #f59e0b;
+  --color-purple:    #818cf8;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.15);
+}
+
+/* ─── Dark Mode ─────────────────────────────────────────────────────────── */
+[data-theme="dark"] {
+  --color-bg:        #0a0b10;
+  --color-surface:   #12141c;
+  --color-surface-2: #181a24;
+  --color-border:    #2a2d3e;
+  --color-text:      #e2e8f0;
+  --color-text-muted:#8892a4;
+  --color-text-faint:#4a5568;
+  --color-primary:   #00d4aa;
+  --color-primary-hover: #00b894;
+  --color-primary-glow: rgba(0,212,170,0.2);
+  --color-success:   #34d399;
+  --color-error:     #f87171;
+  --color-warning:   #fbbf24;
+  --color-purple:    #a78bfa;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.7);
+}
+
+/* Respect system preference */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg: #0a0b10; --color-surface: #12141c; --color-surface-2: #181a24;
+    --color-border: #2a2d3e; --color-text: #e2e8f0; --color-text-muted: #8892a4;
+    --color-text-faint: #4a5568; --color-primary: #00d4aa;
+    --color-primary-hover: #00b894; --color-primary-glow: rgba(0,212,170,0.2);
+    --color-success: #34d399; --color-error: #f87171;
+    --color-warning: #fbbf24; --color-purple: #a78bfa;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.4); --shadow-md: 0 4px 16px rgba(0,0,0,0.5);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.7);
+  }
+}
+
+/* ─── Base Reset ────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  -webkit-text-size-adjust: none; text-size-adjust: none;
+  -webkit-font-smoothing: antialiased; scroll-behavior: smooth;
+}
+body {
+  font-family: -apple-system, 'Segoe UI', system-ui, sans-serif;
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+  min-height: 100dvh;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+button { cursor: pointer; background: none; border: none; font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+* { -webkit-tap-highlight-color: transparent; }
+
+/* ─── App Shell ─────────────────────────────────────────────────────────── */
+#app {
+  display: flex; flex-direction: column;
+  min-height: 100dvh; max-width: 480px;
+  margin: 0 auto; position: relative;
+}
+
+/* ─── Screens ────────────────────────────────────────────────────────────── */
+.screen {
+  display: none; flex-direction: column;
+  flex: 1; padding-bottom: 80px;
+  overflow-y: auto;
+}
+.screen.active { display: flex; }
+
+/* Loading */
+#loading-screen {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--color-bg); min-height: 100dvh;
+}
+.loading-content { text-align: center; }
+.loading-logo { font-size: 4rem; animation: pulse 1.2s ease-in-out infinite; }
+.loading-text { color: var(--color-primary); font-size: var(--text-lg); font-weight: 600; margin-top: var(--space-3); }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+.app-header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-3) var(--space-4);
+  display: flex; align-items: center; gap: var(--space-3);
+  box-shadow: var(--shadow-sm);
+}
+.header-back {
+  font-size: 1.25rem; padding: var(--space-2);
+  min-width: 44px; min-height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-md);
+  transition: background var(--transition);
+}
+.header-back:hover, .header-back:active { background: var(--color-surface-2); }
+.header-title {
+  flex: 1; font-size: var(--text-lg); font-weight: 700;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.header-action {
+  min-width: 44px; min-height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-md); font-size: 1.1rem;
+  transition: background var(--transition);
+}
+.header-action:hover { background: var(--color-surface-2); }
+
+/* ─── Home Screen ────────────────────────────────────────────────────────── */
+.home-hero {
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-surface-2) 100%);
+  border-bottom: 1px solid var(--color-border);
+}
+.home-branding { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
+.home-logo { font-size: 2rem; filter: drop-shadow(0 0 8px var(--color-primary-glow)); }
+.home-brand-text .app-name { font-size: var(--text-xl); font-weight: 800; color: var(--color-primary); letter-spacing: -0.02em; }
+.home-brand-text .app-tagline { font-size: var(--text-xs); color: var(--color-text-muted); }
+
+.home-stats-row {
+  display: flex; gap: var(--space-3);
+}
+.stat-chip {
+  flex: 1; background: var(--color-surface-2);
+  border: 1px solid var(--color-border); border-radius: var(--radius-xl);
+  padding: var(--space-3) var(--space-3);
+  text-align: center; min-height: 60px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.stat-chip-value { font-size: var(--text-sm); font-weight: 700; color: var(--color-primary); }
+.stat-chip-label { font-size: var(--text-xs); color: var(--color-text-faint); margin-top: 2px; }
+
+/* Reminder Banner */
+#reminder-banner {
+  margin: var(--space-4) var(--space-4) 0;
+  background: linear-gradient(135deg, rgba(251,191,36,0.15), rgba(251,191,36,0.05));
+  border: 1px solid rgba(251,191,36,0.3);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-warning);
+  display: none;
+}
+
+/* Habit Insight */
+.insight-chip {
+  margin: var(--space-3) var(--space-4) 0;
+  background: var(--color-primary-glow);
+  border: 1px solid rgba(0,212,170,0.2);
+  border-radius: var(--radius-full);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--color-primary);
+  text-align: center;
+}
+
+/* Section Label */
+.section-label {
+  font-size: var(--text-xs); font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  padding: var(--space-5) var(--space-4) var(--space-2);
+}
+
+/* ─── Skill Cards ─────────────────────────────────────────────────────────── */
+#skill-cards { padding: 0 var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); padding-bottom: var(--space-4); }
+
+.skill-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  box-shadow: var(--shadow-sm);
+  position: relative; overflow: hidden;
+}
+.skill-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--skill-color, var(--color-primary));
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+.skill-card:active { transform: scale(0.98); }
+@media (hover:hover) { .skill-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--skill-color, var(--color-primary)); } }
+
+.skill-card-header { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+.skill-icon { font-size: 1.75rem; flex-shrink: 0; }
+.skill-info { flex: 1; min-width: 0; }
+.skill-name { font-size: var(--text-base); font-weight: 700; }
+.skill-level { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 2px; }
+.skill-xp { font-size: var(--text-xs); color: var(--color-primary); font-weight: 600; white-space: nowrap; }
+
+.progress-bar {
+  height: 6px; background: var(--color-border);
+  border-radius: var(--radius-full); overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: var(--skill-color, var(--color-primary));
+  border-radius: var(--radius-full);
+  transition: width 0.6s cubic-bezier(0.16,1,0.3,1);
+  box-shadow: 0 0 6px var(--skill-color, var(--color-primary));
+}
+.skill-meta { font-size: var(--text-xs); color: var(--color-text-faint); margin-top: var(--space-2); }
+
+/* ─── Skill Detail ────────────────────────────────────────────────────────── */
+#task-list { padding: var(--space-3) var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+
+.level-header {
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-sm); font-weight: 700;
+}
+.level-badge { font-size: 1.2rem; }
+.level-name { color: var(--color-text-muted); }
+
+.task-item {
+  display: flex; align-items: center; gap: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  transition: all var(--transition);
+  min-height: 64px;
+}
+.task-item:active { transform: scale(0.98); }
+@media (hover:hover) { .task-item:hover:not(.locked) { border-color: var(--color-primary); background: var(--color-surface-2); } }
+.task-item.done { opacity: 0.65; }
+.task-item.locked { cursor: default; opacity: 0.4; }
+.task-check { font-size: 1.1rem; flex-shrink: 0; }
+.task-body { flex: 1; min-width: 0; }
+.task-title { font-size: var(--text-sm); font-weight: 600; }
+.task-meta { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 2px; }
+.task-arrow { color: var(--color-primary); font-size: 0.85rem; }
+
+/* ─── Task Intro ──────────────────────────────────────────────────────────── */
+.task-intro-body {
+  flex: 1; padding: var(--space-6) var(--space-4);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--space-5);
+}
+.task-intro-icon { font-size: 3.5rem; }
+.task-intro-title { font-size: var(--text-xl); font-weight: 800; text-align: center; }
+.task-intro-desc { font-size: var(--text-base); color: var(--color-text-muted); text-align: center; max-width: 36ch; }
+.task-meta-row {
+  display: flex; gap: var(--space-3); flex-wrap: wrap; justify-content: center;
+}
+.meta-pill {
+  background: var(--color-surface-2); border: 1px solid var(--color-border);
+  border-radius: var(--radius-full); padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm); font-weight: 600;
+}
+.btn-primary {
+  width: 100%; max-width: 320px;
+  background: var(--color-primary);
+  color: #000; font-weight: 700; font-size: var(--text-base);
+  padding: var(--space-4); border-radius: var(--radius-xl);
+  transition: all var(--transition); min-height: 54px;
+  box-shadow: 0 0 20px var(--color-primary-glow);
+}
+.btn-primary:active { transform: scale(0.97); }
+@media (hover:hover) { .btn-primary:hover { background: var(--color-primary-hover); } }
+
+/* ─── Quiz Screen ─────────────────────────────────────────────────────────── */
+.quiz-header {
+  padding: var(--space-3) var(--space-4) 0;
+}
+.quiz-progress-row {
+  display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2);
+}
+.quiz-progress-text { font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap; }
+.q-progress-track {
+  flex: 1; height: 4px; background: var(--color-border);
+  border-radius: var(--radius-full); overflow: hidden;
+}
+#q-progress-bar {
+  height: 100%; background: var(--color-primary);
+  border-radius: var(--radius-full);
+  transition: width 0.4s ease;
+}
+
+/* Timer bar */
+.timer-track { height: 3px; background: var(--color-border); overflow: hidden; }
+#timer-bar {
+  height: 100%; width: 100%;
+  background: var(--color-primary);
+  transition: width 0.1s linear, background 0.3s ease;
+}
+
+.question-area { padding: var(--space-5) var(--space-4) var(--space-3); }
+#question-text {
+  font-size: var(--text-lg); font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Easy mode banner */
+#easy-mode-banner {
+  display: none;
+  background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.3);
+  margin: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs); color: var(--color-warning);
+  gap: var(--space-2); align-items: center;
+}
+
+#options-container {
+  padding: 0 var(--space-4);
+  display: flex; flex-direction: column; gap: var(--space-3);
+}
+.option-btn {
+  display: flex; align-items: center; gap: var(--space-3);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4); text-align: left;
+  width: 100%; min-height: 56px;
+  font-size: var(--text-sm); font-weight: 500;
+  transition: all var(--transition);
+}
+.option-btn:active:not(:disabled) { transform: scale(0.98); }
+@media (hover:hover) { .option-btn:hover:not(:disabled) { border-color: var(--color-primary); background: var(--color-surface-2); } }
+.option-btn.correct { border-color: var(--color-success); background: rgba(52,211,153,0.1); color: var(--color-success); }
+.option-btn.wrong { border-color: var(--color-error); background: rgba(248,113,113,0.1); color: var(--color-error); }
+.option-btn.eliminated { opacity: 0.3; text-decoration: line-through; }
+.opt-letter {
+  width: 28px; height: 28px; border-radius: var(--radius-md);
+  background: var(--color-surface-2); border: 1px solid var(--color-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: var(--text-xs); font-weight: 700; flex-shrink: 0;
+}
+.option-btn.correct .opt-letter { background: var(--color-success); border-color: var(--color-success); color: #fff; }
+.option-btn.wrong .opt-letter { background: var(--color-error); border-color: var(--color-error); color: #fff; }
+.opt-text { flex: 1; }
+
+.quiz-footer {
+  padding: var(--space-4);
+}
+#hint-btn {
+  width: 100%;
+  background: rgba(251,191,36,0.1);
+  border: 1px solid rgba(251,191,36,0.3);
+  color: var(--color-warning);
+  border-radius: var(--radius-xl);
+  padding: var(--space-3);
+  font-size: var(--text-sm); font-weight: 600;
+  min-height: 44px;
+  display: none;
+}
+
+/* ─── Result Screen ───────────────────────────────────────────────────────── */
+.result-body {
+  flex: 1; padding: var(--space-8) var(--space-4) var(--space-6);
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: var(--space-5); text-align: center;
+}
+#result-icon { font-size: 4rem; animation: bounce-in 0.5s cubic-bezier(0.16,1,0.3,1); }
+@keyframes bounce-in { 0%{transform:scale(0) rotate(-10deg)} 80%{transform:scale(1.1)} 100%{transform:scale(1)} }
+#result-title { font-size: var(--text-xl); font-weight: 800; }
+.result-score-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6) var(--space-8);
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
+  width: 100%; max-width: 280px;
+}
+#result-percent { font-size: 3rem; font-weight: 900; color: var(--color-primary); }
+#result-score { font-size: var(--text-base); color: var(--color-text-muted); }
+.result-meta-row { display: flex; gap: var(--space-4); }
+.result-meta-item { text-align: center; }
+.result-meta-value { font-size: var(--text-lg); font-weight: 700; color: var(--color-primary); }
+.result-meta-label { font-size: var(--text-xs); color: var(--color-text-faint); }
+.result-actions { display: flex; flex-direction: column; gap: var(--space-3); width: 100%; max-width: 320px; }
+.btn-secondary {
+  background: var(--color-surface); border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-xl); padding: var(--space-4);
+  font-size: var(--text-base); font-weight: 600; min-height: 54px;
+  transition: all var(--transition);
+}
+.btn-secondary:active { transform: scale(0.97); }
+
+/* ─── Stats Screen ────────────────────────────────────────────────────────── */
+.stats-body { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-5); }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.stat-card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl); padding: var(--space-4);
+  text-align: center;
+}
+.stat-card-value { font-size: var(--text-xl); font-weight: 800; color: var(--color-primary); }
+.stat-card-label { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--space-1); }
+
+.insight-box {
+  background: var(--color-primary-glow);
+  border: 1px solid rgba(0,212,170,0.2);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-primary);
+}
+
+/* Hour Chart */
+.chart-section { }
+.chart-title { font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); margin-bottom: var(--space-3); }
+#hour-chart {
+  display: flex; align-items: flex-end; gap: var(--space-1);
+  height: 80px; padding: var(--space-2) 0;
+}
+.hour-bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.hour-bar-fill { width: 100%; border-radius: var(--radius-sm) var(--radius-sm) 0 0; min-height: 4px; transition: height 0.5s ease; }
+.hour-label { font-size: 9px; color: var(--color-text-faint); margin-top: 3px; }
+
+/* Badges */
+.badges-title { font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); margin-bottom: var(--space-3); }
+#badge-list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.badge-item {
+  display: flex; align-items: center; gap: var(--space-2);
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs);
+}
+.badge-item.unlocked { border-color: var(--color-primary); color: var(--color-primary); }
+.badge-item.locked { opacity: 0.4; }
+.badge-icon { font-size: 1rem; }
+
+/* Weekly report btn */
+#weekly-report-btn {
+  background: linear-gradient(135deg, var(--color-purple), var(--color-primary));
+  color: #fff; font-weight: 700; font-size: var(--text-sm);
+  padding: var(--space-4); border-radius: var(--radius-xl);
+  width: 100%; min-height: 50px;
+  transition: all var(--transition);
+  box-shadow: var(--shadow-md);
+}
+#weekly-report-btn:active { transform: scale(0.97); }
+
+/* ─── Bottom Nav ──────────────────────────────────────────────────────────── */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  display: flex; padding: var(--space-2) var(--space-4);
+  padding-bottom: max(var(--space-2), env(safe-area-inset-bottom));
+  z-index: 200;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+}
+.nav-btn {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  gap: 3px; padding: var(--space-2); min-height: 56px;
+  border-radius: var(--radius-lg);
+  font-size: var(--text-xs); color: var(--color-text-faint);
+  transition: all var(--transition);
+}
+.nav-btn .nav-icon { font-size: 1.4rem; transition: transform var(--transition); }
+.nav-btn.active { color: var(--color-primary); }
+.nav-btn.active .nav-icon { transform: scale(1.1); filter: drop-shadow(0 0 4px var(--color-primary-glow)); }
+.nav-label { font-size: 10px; font-weight: 500; }
+
+/* ─── Level Up Modal ──────────────────────────────────────────────────────── */
+#levelup-modal {
+  display: none; position: fixed; inset: 0; z-index: 999;
+  background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+  align-items: center; justify-content: center;
+}
+.levelup-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8) var(--space-10);
+  text-align: center;
+  box-shadow: 0 0 40px var(--color-primary-glow), var(--shadow-lg);
+  animation: pop-in 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes pop-in { 0%{transform:scale(0.7);opacity:0} 100%{transform:scale(1);opacity:1} }
+#levelup-badge { font-size: 4rem; }
+#levelup-text { font-size: var(--text-lg); font-weight: 800; color: var(--color-primary); margin-top: var(--space-3); }
+#levelup-name { font-size: var(--text-base); color: var(--color-text-muted); margin-top: var(--space-2); }
+
+/* ─── Confetti ────────────────────────────────────────────────────────────── */
+#confetti-container {
+  position: fixed; inset: 0; pointer-events: none; z-index: 998; overflow: hidden;
+}
+.confetti-piece {
+  position: absolute; top: -10px; width: 8px; height: 8px;
+  border-radius: 2px;
+  animation: confetti-fall linear forwards;
+}
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotateZ(0deg) rotateX(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotateZ(720deg) rotateX(360deg); opacity: 0; }
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: var(--radius-full); }
+
+/* ─── Focus ───────────────────────────────────────────────────────────────── */
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: var(--radius-sm); }
+
+/* ─── Reduced Motion ──────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- Loading -->
+  <div id="loading-screen" class="screen active">
+    <div class="loading-content">
+      <div class="loading-logo">🎮</div>
+      <div class="loading-text">LearnQuest 載入中...</div>
+    </div>
+  </div>
+
+  <!-- Home -->
+  <div id="home-screen" class="screen">
+    <header class="app-header">
+      <div class="home-logo">🎮</div>
+      <div class="header-title">LearnQuest</div>
+      <button id="theme-toggle" class="header-action" aria-label="切換主題">🌙</button>
+    </header>
+    <div class="home-hero">
+      <div class="home-stats-row">
+        <div class="stat-chip">
+          <div class="stat-chip-value" id="streak-display">🔥 0 天</div>
+          <div class="stat-chip-label">連勝</div>
+        </div>
+        <div class="stat-chip">
+          <div class="stat-chip-value" id="total-xp">⭐ 0 XP</div>
+          <div class="stat-chip-label">總經驗值</div>
+        </div>
+      </div>
+    </div>
+    <div id="reminder-banner"></div>
+    <div id="habit-insight" class="insight-chip" style="display:none"></div>
+    <div class="section-label">技能樹</div>
+    <div id="skill-cards"></div>
+    <div style="height: var(--space-4)"></div>
+  </div>
+
+  <!-- Skill Detail -->
+  <div id="skill-detail-screen" class="screen">
+    <header class="app-header">
+      <button class="header-back" data-back="home" aria-label="返回">‹</button>
+      <div class="header-title" id="skill-detail-title">技能詳情</div>
+    </header>
+    <div id="task-list"></div>
+  </div>
+
+  <!-- Task Intro -->
+  <div id="task-intro-screen" class="screen">
+    <header class="app-header">
+      <button class="header-back" data-back="skill" aria-label="返回">‹</button>
+      <div class="header-title" id="quiz-skill-name">任務</div>
+    </header>
+    <div class="task-intro-body">
+      <div class="task-intro-icon">📚</div>
+      <div class="task-intro-title" id="quiz-skill-name2">任務名稱</div>
+      <div class="task-intro-desc" id="quiz-desc">任務說明</div>
+      <div class="task-meta-row">
+        <div class="meta-pill" id="quiz-xp">⭐ XP</div>
+        <div class="meta-pill" id="quiz-time">⏱ 分鐘</div>
+        <div class="meta-pill" id="quiz-count">題數</div>
+      </div>
+      <button class="btn-primary" id="start-quiz-btn">開始挑戰 ▶</button>
+    </div>
+  </div>
+
+  <!-- Quiz -->
+  <div id="quiz-screen" class="screen">
+    <header class="app-header">
+      <div class="header-title">答題中</div>
+    </header>
+    <div class="quiz-header">
+      <div class="quiz-progress-row">
+        <span class="quiz-progress-text" id="q-progress-text">第 1 / 3 題</span>
+        <div class="q-progress-track"><div id="q-progress-bar"></div></div>
+      </div>
+    </div>
+    <div class="timer-track"><div id="timer-bar"></div></div>
+    <div id="easy-mode-banner"><span>⚡</span><span>輕鬆模式：時間延長、提示可用</span></div>
+    <div class="question-area"><div id="question-text">問題文字</div></div>
+    <div id="options-container"></div>
+    <div class="quiz-footer">
+      <button id="hint-btn">💡 提示（消除一個錯誤選項）</button>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div id="result-screen" class="screen">
+    <div id="confetti-container"></div>
+    <header class="app-header">
+      <div class="header-title">任務結果</div>
+    </header>
+    <div class="result-body">
+      <div id="result-icon">🎉</div>
+      <div id="result-title">任務完成！</div>
+      <div class="result-score-card">
+        <div id="result-percent">100%</div>
+        <div id="result-score">3 / 3 正確</div>
+      </div>
+      <div class="result-meta-row">
+        <div class="result-meta-item">
+          <div class="result-meta-value" id="result-xp">+20 XP</div>
+          <div class="result-meta-label">獲得經驗</div>
+        </div>
+        <div class="result-meta-item">
+          <div class="result-meta-value" id="result-streak">🔥 1</div>
+          <div class="result-meta-label">連勝天數</div>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button class="btn-primary" id="back-to-skill-btn">繼續學習 →</button>
+        <button class="btn-secondary" id="retry-btn">重新挑戰 ↺</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div id="stats-screen" class="screen">
+    <header class="app-header">
+      <div class="header-title">學習統計</div>
+    </header>
+    <div class="stats-body">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-card-value" id="stat-sessions">0</div><div class="stat-card-label">本週學習次數</div></div>
+        <div class="stat-card"><div class="stat-card-value" id="stat-xp">0</div><div class="stat-card-label">本週獲得 XP</div></div>
+        <div class="stat-card"><div class="stat-card-value" id="stat-avg">0%</div><div class="stat-card-label">平均正確率</div></div>
+        <div class="stat-card"><div class="stat-card-value" id="stat-streak">0 天</div><div class="stat-card-label">連勝天數</div></div>
+      </div>
+      <div class="insight-box" id="stat-insight">分析中...</div>
+      <div class="chart-section">
+        <div class="chart-title">📊 各時段學習效率</div>
+        <div id="hour-chart"></div>
+      </div>
+      <div>
+        <div class="badges-title">🏅 成就徽章</div>
+        <div id="badge-list"></div>
+      </div>
+      <p style="font-size:var(--text-xs);color:var(--color-text-faint);text-align:center;margin-top:var(--space-4)">
+        <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer" style="color:var(--color-text-faint)">Created with Perplexity Computer</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Level Up Modal -->
+  <div id="levelup-modal">
+    <div class="levelup-card">
+      <div id="levelup-badge">🏆</div>
+      <div id="levelup-text">升級了！</div>
+      <div id="levelup-name">新稱號解鎖</div>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="nav-btn" data-nav="home"><span class="nav-icon">🏠</span><span class="nav-label">首頁</span></button>
+    <button class="nav-btn" data-nav="stats"><span class="nav-icon">📊</span><span class="nav-label">統計</span></button>
+  </nav>
+
+</div>
+
+<script>
+/**
+ * LearnQuest Habit Analyzer v1.0
+ * 自動偵測最佳學習時間 + 連敗輕鬆模式
+ */
+
+const HabitAnalyzer = (() => {
+  const STORAGE_KEY = 'lq_habit_data';
+  const MAX_SESSIONS = 100;
+
+  // In-memory fallback storage
+  let _memStore = null;
+
+  // Safe storage wrapper
+  const store = {
+    get(key) {
+      try { return null; } catch { return null; }
+    },
+    set(key, val) {
+      try { void(val); } catch {}
+    }
+  };
+
+  // 載入習慣資料
+  function load() {
+    if (_memStore) return _memStore;
+    try {
+      const raw = store.get(STORAGE_KEY);
+      _memStore = JSON.parse(raw || '{"sessions":[],"streak":0,"failStreak":0}');
+    } catch { _memStore = { sessions: [], streak: 0, failStreak: 0 }; }
+    return _memStore;
+  }
+
+  // 儲存習慣資料
+  function save(data) {
+    _memStore = data;
+    try {
+      const d = { ...data };
+      if (d.sessions.length > MAX_SESSIONS) d.sessions = d.sessions.slice(-MAX_SESSIONS);
+      store.set(STORAGE_KEY, JSON.stringify(d));
+    } catch (e) { console.warn('HabitAnalyzer: storage write failed', e); }
+  }
+
+  /**
+   * 記錄一次學習 session
+   * @param {string} skillId
+   * @param {number} score 0-100
+   * @param {number} durationSec
+   */
+  function recordSession(skillId, score, durationSec) {
+    const data = load();
+    const now = new Date();
+    data.sessions.push({
+      ts: now.getTime(),
+      hour: now.getHours(),
+      dow: now.getDay(),       // 0=週日
+      skillId,
+      score,
+      durationSec
+    });
+
+    // 更新連勝/連敗
+    if (score >= 60) {
+      data.streak = (data.streak || 0) + 1;
+      data.failStreak = 0;
+    } else {
+      data.failStreak = (data.failStreak || 0) + 1;
+      data.streak = 0;
+    }
+
+    save(data);
+    return data;
+  }
+
+  /**
+   * 分析各小時平均分數，找出效率最高時段
+   * @returns {{ bestHour: number|null, hourStats: object, insight: string }}
+   */
+  function analyzeProductiveTime() {
+    const data = load();
+    const sessions = data.sessions.filter(s => s.score != null);
+    if (sessions.length < 3) {
+      return { bestHour: null, hourStats: {}, insight: '再完成 ' + (3 - sessions.length) + ' 次任務，即可解鎖效率分析！' };
+    }
+
+    // 按小時分組
+    const hourBuckets = {};
+    sessions.forEach(s => {
+      const h = s.hour;
+      if (!hourBuckets[h]) hourBuckets[h] = { total: 0, count: 0 };
+      hourBuckets[h].total += s.score;
+      hourBuckets[h].count += 1;
+    });
+
+    // 計算平均
+    const hourStats = {};
+    Object.entries(hourBuckets).forEach(([h, v]) => {
+      hourStats[h] = Math.round(v.total / v.count);
+    });
+
+    // 找最高分小時
+    let bestHour = null, bestScore = -1;
+    Object.entries(hourStats).forEach(([h, avg]) => {
+      if (avg > bestScore) { bestScore = avg; bestHour = parseInt(h); }
+    });
+
+    const period = bestHour < 12 ? '上午' : bestHour < 18 ? '下午' : '晚上';
+    const insight = bestHour !== null
+      ? `你在 ${period} ${bestHour}:00 ~ ${bestHour + 1}:00 學習效率最高（平均 ${bestScore} 分）🎯`
+      : '持續記錄中...';
+
+    return { bestHour, hourStats, insight, streak: data.streak, failStreak: data.failStreak };
+  }
+
+  /**
+   * 判斷是否應啟動輕鬆模式（連續 3 次失敗）
+   * @returns {{ easyMode: boolean, reason: string }}
+   */
+  function checkEasyMode() {
+    const data = load();
+    const failStreak = data.failStreak || 0;
+    if (failStreak >= 3) {
+      return {
+        easyMode: true,
+        reason: `連續 ${failStreak} 次未通過，切換輕鬆模式：每題增加 15 秒、提示可用`,
+        failStreak
+      };
+    }
+    return { easyMode: false, failStreak };
+  }
+
+  /**
+   * 取得週學習統計
+   * @returns {{ totalSessions: number, totalXP: number, avgScore: number, streakDays: number }}
+   */
+  function getWeeklyStats() {
+    const data = load();
+    const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    const weekSessions = data.sessions.filter(s => s.ts >= weekAgo);
+    const totalXP = weekSessions.reduce((sum, s) => sum + (s.xpEarned || 0), 0);
+    const avgScore = weekSessions.length
+      ? Math.round(weekSessions.reduce((sum, s) => sum + s.score, 0) / weekSessions.length)
+      : 0;
+
+    // 計算連勝天數
+    const daySet = new Set();
+    weekSessions.forEach(s => {
+      const d = new Date(s.ts);
+      daySet.add(`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`);
+    });
+
+    return {
+      totalSessions: weekSessions.length,
+      totalXP,
+      avgScore,
+      activeDays: daySet.size,
+      streak: data.streak || 0
+    };
+  }
+
+  /**
+   * 取得溫柔提醒訊息（距上次學習超過 24 小時）
+   * @returns {{ shouldRemind: boolean, message: string, hoursAgo: number }}
+   */
+  function getReminderMessage() {
+    const data = load();
+    if (!data.sessions.length) return { shouldRemind: false, message: '', hoursAgo: 0 };
+
+    const lastTs = data.sessions[data.sessions.length - 1].ts;
+    const hoursAgo = Math.floor((Date.now() - lastTs) / 3600000);
+
+    if (hoursAgo >= 48) {
+      return { shouldRemind: true, hoursAgo, message: `好久不見！已經 ${hoursAgo} 小時沒學習了，回來繼續你的旅程吧 🌟` };
+    } else if (hoursAgo >= 24) {
+      return { shouldRemind: true, hoursAgo, message: `昨天沒有練習喔，今天再來一關？保持連勝！⚡` };
+    }
+    return { shouldRemind: false, message: '', hoursAgo };
+  }
+
+  /**
+   * 附加 XP 到最後一個 session（供 app.js 在完成任務後呼叫）
+   */
+  function attachXP(xpEarned) {
+    const data = load();
+    if (data.sessions.length > 0) {
+      data.sessions[data.sessions.length - 1].xpEarned = xpEarned;
+      save(data);
+    }
+  }
+
+  /**
+   * 清除所有習慣資料（用於重置）
+   */
+  function reset() {
+    _memStore = null;
+    try { void(0); } catch {}
+  }
+
+  // Public API
+  return { recordSession, analyzeProductiveTime, checkEasyMode, getWeeklyStats, getReminderMessage, attachXP, reset };
+})();
+
+// 掛到全域
+if (typeof window !== 'undefined') window.HabitAnalyzer = HabitAnalyzer;
+if (typeof module !== 'undefined') module.exports = HabitAnalyzer;
+
+</script>
+<script>
+/**
+ * LearnQuest App Engine v1.0
+ * 遊戲化學習主邏輯
+ */
+
+'use strict';
+
+// ─── State ────────────────────────────────────────────────────────────────────
+const STATE_KEY = 'lq_state_v2';
+
+const defaultState = {
+  skills: {},
+  totalXP: 0,
+  streak: 0,
+  lastPlayDate: null,
+  settings: { darkMode: true, soundOn: true },
+};
+
+// Safe storage wrapper
+const safeStorage = {
+  get(k) { try { return null; } catch { return null; } },
+  set(k, v) { try { void(k); void(v); } catch {} }
+};
+
+// In-memory store fallback
+let _stateCache = null;
+
+let state = loadState();
+let skills = {};   // loaded skill JSON data
+let currentSkill = null;
+let currentTask = null;
+let currentQIdx = 0;
+let quizAnswers = [];
+let quizStartTime = 0;
+let easyMode = false;
+let hintUsed = false;
+
+// ─── PWA Registration ────────────────────────────────────────────────────────
+// SW disabled in embedded mode
+
+// ─── Persistence ─────────────────────────────────────────────────────────────
+function loadState() {
+  if (_stateCache) return _stateCache;
+  try {
+    const raw = safeStorage.get(STATE_KEY);
+    _stateCache = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(defaultState));
+  } catch { _stateCache = JSON.parse(JSON.stringify(defaultState)); }
+  return _stateCache;
+}
+function saveState() {
+  _stateCache = state;
+  safeStorage.set(STATE_KEY, JSON.stringify(state));
+}
+
+// ─── Embedded Skill Data (inline, no fetch needed) ──────────────────────────
+const EMBEDDED_SKILLS = {
+  iso27001: {"id":"iso27001","name":"ISO 27001:2023","icon":"🛡️","color":"#00d4aa","description":"資訊安全管理系統認證之路","xpPerLevel":[0,100,250,500,900,1400],"levels":[{"level":1,"name":"入門衛士","badge":"🔰","tasks":[{"id":"iso_1_1","title":"ISMS 基本概念","desc":"了解 ISO 27001:2023 架構與 Plan-Do-Check-Act 循環","xp":20,"time":10,"type":"quiz","questions":[{"q":"ISO 27001 的核心循環是？","opts":["PDCA","SWOT","RACI","ITIL"],"ans":0},{"q":"最新版本是哪一年？","opts":["2013","2018","2022","2023"],"ans":3},{"q":"ISMS 的全名是？","opts":["Information Security Management System","Internet Safety Monitoring Service","Internal Security Metrics Standard","Information Systems Management Standard"],"ans":0}]},{"id":"iso_1_2","title":"條款 4：組織背景","desc":"掌握利害關係人需求分析與 ISMS 適用範圍定義","xp":25,"time":15,"type":"quiz","questions":[{"q":"條款 4.1 要求組織了解什麼？","opts":["外部和內部議題","財務狀況","競爭對手","市場份額"],"ans":0},{"q":"「利害關係人」英文是？","opts":["Stakeholders","Shareholders","Employees","Customers"],"ans":0},{"q":"適用聲明書的英文縮寫是？","opts":["SoA","SOC","ISA","IAS"],"ans":0}]},{"id":"iso_1_3","title":"條款 5：領導力","desc":"理解最高管理階層在 ISMS 中的角色與承諾","xp":20,"time":10,"type":"quiz","questions":[{"q":"誰必須展示對 ISMS 的「領導力與承諾」？","opts":["最高管理階層","IT部門","稽核人員","顧問"],"ans":0},{"q":"資訊安全政策應由誰批准？","opts":["最高管理階層","IT主管","法務部門","外部顧問"],"ans":0}]}]},{"level":2,"name":"風險獵人","badge":"⚔️","tasks":[{"id":"iso_2_1","title":"條款 6：風險評鑑","desc":"學習風險識別、分析與評估方法","xp":30,"time":15,"type":"quiz","questions":[{"q":"風險 = 威脅 × 弱點 × ？","opts":["資產價值","成本","機率","影響"],"ans":0},{"q":"風險接受準則應在哪個階段定義？","opts":["風險評鑑前","風險處理後","稽核時","部署時"],"ans":0},{"q":"風險處理選項不包含？","opts":["規避","降低","轉移","忽略"],"ans":3}]},{"id":"iso_2_2","title":"附件 A 控制措施概覽","desc":"熟悉 93 項控制措施的四大類別","xp":35,"time":20,"type":"quiz","questions":[{"q":"ISO 27001:2023 附件 A 共有幾項控制措施？","opts":["93","114","133","78"],"ans":0},{"q":"「組織控制措施」屬於哪個類別前綴？","opts":["A.5","A.6","A.7","A.8"],"ans":0},{"q":"「人員控制措施」共幾項？","opts":["8","6","34","37"],"ans":0}]},{"id":"iso_2_3","title":"資產管理實務","desc":"建立資產清冊與分類標準","xp":30,"time":15,"type":"quiz","questions":[{"q":"資產分類通常基於？","opts":["機密性/完整性/可用性","成本/效益/風險","大小/重量/顏色","年齡/型號/品牌"],"ans":0},{"q":"CIA Triad 中 C 代表？","opts":["Confidentiality","Compliance","Control","Capability"],"ans":0}]}]},{"level":3,"name":"合規守護者","badge":"🏅","tasks":[{"id":"iso_3_1","title":"條款 9：績效評估","desc":"設計 ISMS 內部稽核計畫與管理審查","xp":40,"time":20,"type":"quiz","questions":[{"q":"內部稽核的主要目的是？","opts":["確認 ISMS 符合要求","懲罰員工","節省成本","取悅客戶"],"ans":0},{"q":"管理審查應多久進行一次？","opts":["定期（至少每年）","每月","每週","視需要"],"ans":0},{"q":"KPI 在 ISMS 中用於？","opts":["衡量安全目標達成度","計算薪資","評估競爭對手","決定預算"],"ans":0}]},{"id":"iso_3_2","title":"事件管理程序","desc":"建立資安事件回應與通報流程","xp":45,"time":25,"type":"quiz","questions":[{"q":"資安事件的首要回應步驟是？","opts":["遏制/隔離","通知媒體","關閉系統","追蹤駭客"],"ans":0},{"q":"GDPR 資料外洩需在幾小時內通報？","opts":["72小時","24小時","48小時","96小時"],"ans":0}]}]},{"level":4,"name":"安全架構師","badge":"🏆","tasks":[{"id":"iso_4_1","title":"技術控制深度解析","desc":"A.8 技術控制：加密、存取控制、日誌管理","xp":55,"time":25,"type":"quiz","questions":[{"q":"最小特權原則是指？","opts":["只授予必要的存取權限","使用最便宜的授權","最少的使用者帳號","最小化密碼長度"],"ans":0},{"q":"MFA（多因素驗證）結合了哪些因素？","opts":["你知道的+你擁有的+你是誰","密碼+備用密碼","生物特徵+PIN","帳號+密碼"],"ans":0},{"q":"日誌保存的主要目的是？","opts":["不可否認性與鑑識分析","節省儲存空間","加快系統速度","減少稽核時間"],"ans":0}]},{"id":"iso_4_2","title":"供應鏈安全管理","desc":"第三方風險評估與供應商管理程序","xp":50,"time":20,"type":"quiz","questions":[{"q":"供應商安全評估應在合約簽訂的何時進行？","opts":["之前","之後","同時","不需要"],"ans":0},{"q":"SLA 代表？","opts":["Service Level Agreement","Security Level Assessment","System Log Archive","Software License Agreement"],"ans":0}]}]},{"level":5,"name":"認證大師","badge":"👑","tasks":[{"id":"iso_5_1","title":"認證審計準備","desc":"Stage 1/Stage 2 稽核的完整準備策略","xp":70,"time":30,"type":"quiz","questions":[{"q":"ISO 27001 認證稽核分為幾個階段？","opts":["2個（文件審查+現場稽核）","1個","3個","4個"],"ans":0},{"q":"「不符合事項」英文是？","opts":["Nonconformity","Incident","Finding","Deviation"],"ans":0},{"q":"PDCA 中的「A」代表？","opts":["Act（行動）","Audit（稽核）","Assess（評估）","Apply（應用）"],"ans":0}]},{"id":"iso_5_2","title":"持續改善文化","desc":"建立 ISMS 持續改善機制與安全文化","xp":80,"time":30,"type":"quiz","questions":[{"q":"ISMS 持續改善的驅動力不包含？","opts":["內部稽核結果","競爭對手定價","管理審查","事件分析"],"ans":1},{"q":"安全意識訓練的最佳頻率是？","opts":["持續性、至少每年","只需一次","每五年","只在發生事件後"],"ans":0}]}]}]},
+  quant_invest: {"id":"quant_invest","name":"量化投資","icon":"📈","color":"#f59e0b","description":"數據驅動的投資策略與風險管理","xpPerLevel":[0,100,250,500,900,1400],"levels":[{"level":1,"name":"市場新兵","badge":"🔰","tasks":[{"id":"qi_1_1","title":"量化投資基礎","desc":"了解量化投資的核心概念與優勢","xp":20,"time":10,"type":"quiz","questions":[{"q":"量化投資的核心優勢是？","opts":["消除情緒偏見、系統化決策","追隨市場明星","跟隨直覺","重押單一股票"],"ans":0},{"q":"回測（Backtesting）的目的是？","opts":["用歷史數據驗證策略","預測未來股價","計算稅金","分析競爭對手"],"ans":0},{"q":"Alpha 代表？","opts":["超額報酬","市場風險","波動率","夏普比率"],"ans":0}]},{"id":"qi_1_2","title":"基本技術指標","desc":"MA、RSI、MACD 的計算原理與應用","xp":25,"time":15,"type":"quiz","questions":[{"q":"RSI > 70 通常表示？","opts":["超買（可能回跌）","超賣（可能反彈）","中性","強烈買進"],"ans":0},{"q":"MACD 的組成不包含？","opts":["DIF線","DEA線","柱狀圖","K線"],"ans":3},{"q":"20日移動平均線（MA20）計算方式？","opts":["近20日收盤價平均","近20週最高價","近20個月成交量","近20日開盤價最大值"],"ans":0}]},{"id":"qi_1_3","title":"風險基本概念","desc":"了解系統性風險與非系統性風險","xp":20,"time":10,"type":"quiz","questions":[{"q":"Beta 值 > 1 表示股票？","opts":["波動大於大盤","波動小於大盤","無波動","負相關"],"ans":0},{"q":"分散投資能降低哪種風險？","opts":["非系統性風險","系統性風險","通膨風險","利率風險"],"ans":0}]}]},{"level":2,"name":"策略分析師","badge":"⚔️","tasks":[{"id":"qi_2_1","title":"動能投資策略","desc":"趨勢跟隨與動能因子策略設計","xp":30,"time":15,"type":"quiz","questions":[{"q":"動能策略的核心假設是？","opts":["過去強勢股未來持續強勢","低價股必然反彈","大公司更穩定","均值回歸必然發生"],"ans":0},{"q":"12-1 動能是指？","opts":["過去12個月報酬扣除最近1個月","12週均線突破1週均線","持有12個月賣出1個月後","每月調整12次"],"ans":0}]},{"id":"qi_2_2","title":"價值因子分析","desc":"P/E、P/B、EV/EBITDA 等價值指標的量化應用","xp":35,"time":20,"type":"quiz","questions":[{"q":"P/E 比代表？","opts":["股價/每股盈餘","股價/每股淨值","股價/每股營收","股價/每股現金流"],"ans":0},{"q":"低 P/B 通常暗示？","opts":["股票被低估（價值股）","公司規模小","高成長潛力","高負債率"],"ans":0},{"q":"EV/EBITDA 的優勢是？","opts":["排除資本結構差異，更易比較","計算最簡單","預測最準確","適用所有行業"],"ans":0}]},{"id":"qi_2_3","title":"夏普比率與評估","desc":"用夏普比率評估策略的風險調整報酬","xp":30,"time":15,"type":"quiz","questions":[{"q":"夏普比率 = ？","opts":["（報酬-無風險利率）/ 標準差","報酬 / 波動率","Alpha / Beta","最大獲利 / 最大虧損"],"ans":0},{"q":"夏普比率 > 1 通常被認為？","opts":["良好（Good）","差","優秀（Excellent）","不可接受"],"ans":0}]}]},{"level":3,"name":"模型建構師","badge":"🏅","tasks":[{"id":"qi_3_1","title":"多因子模型","desc":"Fama-French 三因子到五因子模型","xp":40,"time":20,"type":"quiz","questions":[{"q":"Fama-French 三因子不包含？","opts":["市場因子","規模因子（SMB）","價值因子（HML）","動能因子（WML）"],"ans":3},{"q":"五因子模型新增的兩個因子是？","opts":["獲利因子 + 投資因子","動能 + 波動","流動性 + 槓桿","成長 + 品質"],"ans":0}]},{"id":"qi_3_2","title":"機器學習在量化投資","desc":"隨機森林、XGBoost 等 ML 模型的應用","xp":45,"time":25,"type":"quiz","questions":[{"q":"過擬合（Overfitting）的症狀是？","opts":["訓練集表現好、測試集表現差","兩個集合都表現好","訓練速度慢","模型太簡單"],"ans":0},{"q":"交叉驗證（Cross-validation）的目的是？","opts":["減少過擬合風險","增加訓練速度","減少數據用量","提高預測準確率"],"ans":0}]}]},{"level":4,"name":"組合管理師","badge":"🏆","tasks":[{"id":"qi_4_1","title":"現代投資組合理論","desc":"Markowitz 效率前緣與最優化配置","xp":55,"time":25,"type":"quiz","questions":[{"q":"效率前緣上的投資組合具有？","opts":["在相同風險下最高報酬","最低風險","最高報酬","最多股票數量"],"ans":0},{"q":"最大夏普比率組合又稱？","opts":["切線投資組合","市值加權組合","等權重組合","最小變異組合"],"ans":0}]},{"id":"qi_4_2","title":"風險控制策略","desc":"停損、倉位管理、VaR 計算","xp":50,"time":20,"type":"quiz","questions":[{"q":"VaR（Value at Risk）表示？","opts":["在特定信心水準下的最大潛在損失","平均報酬","最大獲利","標準差"],"ans":0},{"q":"Kelly 公式用於計算？","opts":["最優倉位大小","停損點位","最佳進場時機","期望報酬"],"ans":0}]}]},{"level":5,"name":"量化大師","badge":"👑","tasks":[{"id":"qi_5_1","title":"高頻交易與市場微結構","desc":"做市策略、統計套利、延遲優化","xp":70,"time":30,"type":"quiz","questions":[{"q":"配對交易（Pairs Trading）的核心是？","opts":["兩個高相關資產的均值回歸","買漲賣跌","技術指標共振","基本面分析"],"ans":0},{"q":"Bid-Ask Spread 代表？","opts":["買賣價差（交易成本的一部分）","日內波動幅度","開收盤價差","高低點差距"],"ans":0}]},{"id":"qi_5_2","title":"策略部署與實盤","desc":"從回測到實盤的完整系統架構","xp":80,"time":30,"type":"quiz","questions":[{"q":"「前視偏差」（Look-ahead bias）是指？","opts":["在回測中使用了當時尚未公開的數據","看太遠的未來","預測能力太強","模型過於複雜"],"ans":0},{"q":"實盤與回測結果的落差主要來自？","opts":["滑點、手續費、市場衝擊","電腦速度","數據品質","網路延遲"],"ans":0}]}]}]},
+  grc: {"id":"grc","name":"GRC 治理","icon":"⚖️","color":"#8b5cf6","description":"治理、風險管理與合規（Governance, Risk, Compliance）","xpPerLevel":[0,100,250,500,900,1400],"levels":[{"level":1,"name":"合規新生","badge":"🔰","tasks":[{"id":"grc_1_1","title":"GRC 框架概覽","desc":"了解 GRC 三大支柱與整合式管理方法","xp":20,"time":10,"type":"quiz","questions":[{"q":"GRC 代表什麼？","opts":["Governance, Risk, Compliance","General Risk Control","Global Regulatory Compliance","Governance Risk Certification"],"ans":0},{"q":"GRC 框架的主要好處是？","opts":["整合式風險視角、降低重複工作","增加成本","增加人員","減少法規要求"],"ans":0},{"q":"COBIT 是什麼類型的框架？","opts":["IT 治理框架","財務框架","HR 框架","行銷框架"],"ans":0}]},{"id":"grc_1_2","title":"企業治理基礎","desc":"董事會結構、內控三道防線","xp":25,"time":15,"type":"quiz","questions":[{"q":"「三道防線模型」的第一道是？","opts":["業務單位（第一線）","內部稽核","風險管理","法遵部門"],"ans":0},{"q":"COSO 框架的全名？","opts":["Committee of Sponsoring Organizations","Corporate Open Security Operations","Central Office Security Organization","Compliance Operations Standard Overview"],"ans":0}]}]},{"level":2,"name":"風險評估師","badge":"⚔️","tasks":[{"id":"grc_2_1","title":"企業風險管理 ERM","desc":"ISO 31000 與 COSO ERM 框架","xp":30,"time":15,"type":"quiz","questions":[{"q":"ISO 31000 是關於什麼的標準？","opts":["風險管理","品質管理","環境管理","能源管理"],"ans":0},{"q":"風險熱圖（Risk Heatmap）的兩個維度是？","opts":["可能性 × 影響","成本 × 時間","人員 × 資產","威脅 × 弱點"],"ans":0}]},{"id":"grc_2_2","title":"法規合規管理","desc":"GDPR、個資法、金融法規合規要求","xp":35,"time":20,"type":"quiz","questions":[{"q":"台灣個人資料保護法的主管機關是？","opts":["國家發展委員會","法務部","數位部","金管會"],"ans":0},{"q":"GDPR 的「被遺忘權」是指？","opts":["要求刪除個人資料的權利","拒絕廣告的權利","匿名瀏覽的權利","拒絕分析的權利"],"ans":0},{"q":"合規計畫的核心要素是？","opts":["政策、程序、訓練、監控","預算、人員、設備","法律、規定、罰則","審計、報告、修正"],"ans":0}]}]},{"level":3,"name":"稽核專家","badge":"🏅","tasks":[{"id":"grc_3_1","title":"內部稽核實務","desc":"稽核計畫、工作底稿、報告撰寫","xp":40,"time":20,"type":"quiz","questions":[{"q":"風險導向稽核（RBA）的重點是？","opts":["優先稽核高風險領域","平均分配稽核資源","專注低風險領域","隨機選擇稽核項目"],"ans":0},{"q":"稽核工作底稿的主要功能是？","opts":["記錄稽核證據與工作過程","儲存員工資料","計算薪資","追蹤設備"],"ans":0}]}]},{"level":4,"name":"GRC 架構師","badge":"🏆","tasks":[{"id":"grc_4_1","title":"GRC 技術平台","desc":"ServiceNow GRC、Archer、MetricStream 等工具","xp":55,"time":25,"type":"quiz","questions":[{"q":"GRC 平台的核心功能不包含？","opts":["資產管理","政策管理","風險登記冊","合規追蹤"],"ans":0},{"q":"自動化合規測試的主要優勢？","opts":["持續監控、減少人工錯誤","增加合規成本","增加稽核頻率","減少文件需求"],"ans":0}]}]},{"level":5,"name":"治理大師","badge":"👑","tasks":[{"id":"grc_5_1","title":"整合式 GRC 策略","desc":"建立企業全面 GRC 文化與持續改善體系","xp":80,"time":30,"type":"quiz","questions":[{"q":"成熟 GRC 組織的特徵是？","opts":["主動預防、整合式視角、文化內化","大量文件、繁瑣程序","嚴厲懲處、密集監控","外部主導、被動反應"],"ans":0},{"q":"GRC 成熟度模型通常分為幾個等級？","opts":["5級","3級","7級","10級"],"ans":0}]}]}]}
+};
+
+// ─── Skill Data Loading ───────────────────────────────────────────────────────
+async function loadAllSkills() {
+  // Use embedded data (no fetch required — works offline and in sandboxed iframes)
+  Object.entries(EMBEDDED_SKILLS).forEach(([id, data]) => {
+    skills[id] = data;
+    if (!state.skills[id]) {
+      state.skills[id] = { level: 1, xp: 0, completedTasks: [], unlockedBadges: [] };
+    }
+  });
+  saveState();
+}
+
+// ─── XP & Level ──────────────────────────────────────────────────────────────
+function getSkillData(id) { return skills[id]; }
+function getSkillState(id) { return state.skills[id] || { level:1, xp:0, completedTasks:[], unlockedBadges:[] }; }
+
+function addXP(skillId, amount) {
+  const sk = state.skills[skillId];
+  const sd = skills[skillId];
+  if (!sk || !sd) return;
+  sk.xp += amount;
+  state.totalXP += amount;
+  // Level up check
+  while (sk.level < sd.levels.length) {
+    const threshold = sd.xpPerLevel[sk.level];
+    if (sk.xp >= threshold) {
+      sk.level++;
+      sk.xp -= threshold;
+      showLevelUp(skillId, sk.level, sd.levels[sk.level - 1]);
+    } else break;
+  }
+  saveState();
+}
+
+function getProgress(skillId) {
+  const sk = state.skills[skillId];
+  const sd = skills[skillId];
+  if (!sk || !sd) return 0;
+  const lvlIdx = Math.min(sk.level - 1, sd.levels.length - 1);
+  const threshold = sd.xpPerLevel[sk.level] || sd.xpPerLevel[sd.xpPerLevel.length - 1];
+  return Math.min(100, Math.round((sk.xp / threshold) * 100));
+}
+
+// ─── Streak ───────────────────────────────────────────────────────────────────
+function updateStreak() {
+  const today = new Date().toDateString();
+  if (state.lastPlayDate === today) return;
+  const yesterday = new Date(Date.now() - 86400000).toDateString();
+  if (state.lastPlayDate === yesterday) {
+    state.streak++;
+  } else if (state.lastPlayDate !== today) {
+    state.streak = 1;
+  }
+  state.lastPlayDate = today;
+  saveState();
+}
+
+// ─── Screens ────────────────────────────────────────────────────────────────
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) { el.classList.add('active'); el.scrollTop = 0; }
+}
+
+// ─── Home Screen ─────────────────────────────────────────────────────────────
+function renderHome() {
+  updateStreak();
+  const reminder = HabitAnalyzer.getReminderMessage();
+  const habit = HabitAnalyzer.analyzeProductiveTime();
+
+  // Reminder banner
+  const banner = document.getElementById('reminder-banner');
+  if (reminder.shouldRemind && banner) {
+    banner.textContent = reminder.message;
+    banner.style.display = 'block';
+  } else if (banner) { banner.style.display = 'none'; }
+
+  // Streak display
+  const streakEl = document.getElementById('streak-display');
+  if (streakEl) streakEl.textContent = `🔥 ${state.streak} 天連勝`;
+
+  // Total XP
+  const xpEl = document.getElementById('total-xp');
+  if (xpEl) xpEl.textContent = `⭐ ${state.totalXP} XP`;
+
+  // Habit insight
+  const insightEl = document.getElementById('habit-insight');
+  if (insightEl && habit.insight) {
+    insightEl.textContent = habit.insight;
+    insightEl.style.display = 'block';
+  }
+
+  // Render skill cards
+  renderSkillCards();
+}
+
+function renderSkillCards() {
+  const container = document.getElementById('skill-cards');
+  if (!container) return;
+  container.innerHTML = '';
+  Object.values(skills).forEach(sd => {
+    const sk = getSkillState(sd.id);
+    const progress = getProgress(sd.id);
+    const currentLevel = sd.levels[Math.min(sk.level - 1, sd.levels.length - 1)];
+    const tasks = currentLevel ? currentLevel.tasks : [];
+    const completed = tasks.filter(t => sk.completedTasks.includes(t.id)).length;
+
+    const card = document.createElement('div');
+    card.className = 'skill-card';
+    card.style.setProperty('--skill-color', sd.color);
+    card.innerHTML = `
+      <div class="skill-card-header">
+        <span class="skill-icon">${sd.icon}</span>
+        <div class="skill-info">
+          <div class="skill-name">${sd.name}</div>
+          <div class="skill-level">Lv.${sk.level} ${currentLevel ? currentLevel.badge + ' ' + currentLevel.name : ''}</div>
+        </div>
+        <div class="skill-xp">${sk.xp} XP</div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div>
+      <div class="skill-meta">${completed}/${tasks.length} 關卡完成 · ${progress}%</div>
+    `;
+    card.addEventListener('click', () => openSkill(sd.id));
+    container.appendChild(card);
+  });
+}
+
+// ─── Skill Detail Screen ─────────────────────────────────────────────────────
+function openSkill(skillId) {
+  currentSkill = skillId;
+  const sd = skills[skillId];
+  const sk = getSkillState(skillId);
+  if (!sd) return;
+
+  document.getElementById('skill-detail-title').textContent = `${sd.icon} ${sd.name}`;
+  document.getElementById('skill-detail-title').style.color = sd.color;
+
+  const container = document.getElementById('task-list');
+  container.innerHTML = '';
+
+  sd.levels.forEach(lvl => {
+    const levelHeader = document.createElement('div');
+    levelHeader.className = 'level-header';
+    const isUnlocked = sk.level >= lvl.level;
+    levelHeader.innerHTML = `
+      <span class="level-badge" style="${isUnlocked ? `color:${sd.color}` : 'color:#555'}">${lvl.badge}</span>
+      <span class="level-name">${isUnlocked ? '' : '🔒 '} Lv.${lvl.level} ${lvl.name}</span>
+    `;
+    container.appendChild(levelHeader);
+
+    lvl.tasks.forEach(task => {
+      const isDone = sk.completedTasks.includes(task.id);
+      const isAccessible = sk.level >= lvl.level;
+      const taskEl = document.createElement('div');
+      taskEl.className = `task-item ${isDone ? 'done' : ''} ${!isAccessible ? 'locked' : ''}`;
+      taskEl.innerHTML = `
+        <div class="task-check">${isDone ? '✅' : isAccessible ? '⬜' : '🔒'}</div>
+        <div class="task-body">
+          <div class="task-title">${task.title}</div>
+          <div class="task-meta">⏱ ${task.time} 分鐘 · ⭐ ${task.xp} XP</div>
+        </div>
+        <div class="task-arrow">${isAccessible && !isDone ? '▶' : ''}</div>
+      `;
+      if (isAccessible && !isDone) {
+        taskEl.addEventListener('click', () => startTask(skillId, task));
+      }
+      container.appendChild(taskEl);
+    });
+  });
+
+  showScreen('skill-detail-screen');
+}
+
+// ─── Quiz / Task ──────────────────────────────────────────────────────────────
+function startTask(skillId, task) {
+  currentSkill = skillId;
+  currentTask = task;
+  currentQIdx = 0;
+  quizAnswers = [];
+  hintUsed = false;
+  quizStartTime = Date.now();
+
+  const check = HabitAnalyzer.checkEasyMode();
+  easyMode = check.easyMode;
+
+  // Show easy mode notice
+  const easeBanner = document.getElementById('easy-mode-banner');
+  if (easeBanner) easeBanner.style.display = easyMode ? 'flex' : 'none';
+
+  // Task intro screen
+  document.getElementById('quiz-skill-name').textContent = `${skills[skillId].icon} ${task.title}`;
+  const introTitle = document.getElementById('quiz-skill-name2');
+  if (introTitle) introTitle.textContent = task.title;
+  document.getElementById('quiz-desc').textContent = task.desc;
+  document.getElementById('quiz-xp').textContent = `⭐ ${task.xp} XP`;
+  document.getElementById('quiz-time').textContent = `⏱ ${task.time} 分鐘`;
+  document.getElementById('quiz-count').textContent = `${task.questions ? task.questions.length : 0} 題`;
+  showScreen('task-intro-screen');
+}
+
+function beginQuiz() {
+  renderQuestion();
+  showScreen('quiz-screen');
+}
+
+function renderQuestion() {
+  const q = currentTask.questions[currentQIdx];
+  if (!q) { endQuiz(); return; }
+
+  const total = currentTask.questions.length;
+  document.getElementById('q-progress-text').textContent = `第 ${currentQIdx + 1} / ${total} 題`;
+  document.getElementById('q-progress-bar').style.width = `${((currentQIdx) / total) * 100}%`;
+  document.getElementById('question-text').textContent = q.q;
+
+  const optsContainer = document.getElementById('options-container');
+  optsContainer.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="opt-letter">${'ABCD'[i]}</span><span class="opt-text">${opt}</span>`;
+    btn.addEventListener('click', () => selectAnswer(i, btn, q.ans));
+    optsContainer.appendChild(btn);
+  });
+
+  // Hint button in easy mode
+  const hintBtn = document.getElementById('hint-btn');
+  if (hintBtn) {
+    hintBtn.style.display = easyMode ? 'block' : 'none';
+    hintBtn.disabled = false;
+    hintBtn.textContent = '💡 提示';
+  }
+
+  // Timer bar animation
+  resetTimerBar();
+}
+
+function selectAnswer(idx, btn, correct) {
+  // Disable all buttons
+  document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+  const isCorrect = idx === correct;
+  quizAnswers.push(isCorrect);
+
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  document.querySelectorAll('.option-btn')[correct].classList.add('correct');
+
+  // Haptic if supported
+  if (navigator.vibrate) navigator.vibrate(isCorrect ? [30] : [80, 30, 80]);
+
+  // Show feedback then move on
+  setTimeout(() => {
+    currentQIdx++;
+    renderQuestion();
+  }, easyMode ? 1500 : 900);
+}
+
+function showHint() {
+  if (hintUsed) return;
+  hintUsed = true;
+  const q = currentTask.questions[currentQIdx];
+  // Eliminate one wrong answer
+  const wrongBtns = document.querySelectorAll('.option-btn:not([data-correct])');
+  const wrongArr = Array.from(document.querySelectorAll('.option-btn')).filter((_, i) => i !== q.ans);
+  if (wrongArr.length > 0) {
+    wrongArr[0].classList.add('eliminated');
+    wrongArr[0].disabled = true;
+  }
+  document.getElementById('hint-btn').disabled = true;
+  document.getElementById('hint-btn').textContent = '已使用提示';
+}
+
+function endQuiz() {
+  const total = currentTask.questions.length;
+  const correct = quizAnswers.filter(Boolean).length;
+  const score = Math.round((correct / total) * 100);
+  const passed = score >= 60;
+  const duration = Math.round((Date.now() - quizStartTime) / 1000);
+  const xpEarned = passed ? Math.round(currentTask.xp * (hintUsed ? 0.8 : 1)) : 0;
+
+  // Record to habit analyzer
+  HabitAnalyzer.recordSession(currentSkill, score, duration);
+
+  // Award XP & mark complete
+  if (passed) {
+    addXP(currentSkill, xpEarned);
+    HabitAnalyzer.attachXP(xpEarned);
+    const sk = state.skills[currentSkill];
+    if (!sk.completedTasks.includes(currentTask.id)) {
+      sk.completedTasks.push(currentTask.id);
+    }
+    updateStreak();
+    saveState();
+  }
+
+  // Render result screen
+  document.getElementById('result-icon').textContent = passed ? '🎉' : '😤';
+  document.getElementById('result-title').textContent = passed ? '任務完成！' : '再試一次！';
+  document.getElementById('result-score').textContent = `${correct} / ${total} 正確`;
+  document.getElementById('result-percent').textContent = `${score}%`;
+  document.getElementById('result-xp').textContent = passed ? `+${xpEarned} XP` : '未獲 XP';
+  document.getElementById('result-xp').style.color = passed ? '#00d4aa' : '#f87171';
+  document.getElementById('result-streak').textContent = `🔥 ${state.streak} 天連勝`;
+
+  // Confetti if passed
+  if (passed) launchConfetti();
+
+  showScreen('result-screen');
+}
+
+// ─── Timer Bar ───────────────────────────────────────────────────────────────
+let timerInterval = null;
+function resetTimerBar() {
+  clearInterval(timerInterval);
+  const bar = document.getElementById('timer-bar');
+  if (!bar) return;
+  const duration = easyMode ? 30000 : 20000;
+  const start = Date.now();
+  bar.style.width = '100%';
+  bar.style.background = 'var(--color-primary)';
+  timerInterval = setInterval(() => {
+    const elapsed = Date.now() - start;
+    const pct = Math.max(0, 100 - (elapsed / duration) * 100);
+    bar.style.width = pct + '%';
+    if (pct < 30) bar.style.background = '#f87171';
+    if (elapsed >= duration) {
+      clearInterval(timerInterval);
+      // Auto-select wrong if no answer
+      const btns = document.querySelectorAll('.option-btn:not(:disabled)');
+      if (btns.length) {
+        quizAnswers.push(false);
+        currentQIdx++;
+        renderQuestion();
+      }
+    }
+  }, 100);
+}
+
+// ─── Confetti ────────────────────────────────────────────────────────────────
+function launchConfetti() {
+  const container = document.getElementById('confetti-container');
+  if (!container) return;
+  container.innerHTML = '';
+  const colors = ['#00d4aa','#f59e0b','#818cf8','#f472b6','#34d399'];
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-delay:${Math.random()*0.5}s;
+      animation-duration:${0.8 + Math.random()*0.8}s;
+    `;
+    container.appendChild(p);
+    setTimeout(() => p.remove(), 2000);
+  }
+}
+
+// ─── Level Up Modal ───────────────────────────────────────────────────────────
+function showLevelUp(skillId, newLevel, levelData) {
+  const modal = document.getElementById('levelup-modal');
+  if (!modal) return;
+  document.getElementById('levelup-badge').textContent = levelData.badge;
+  document.getElementById('levelup-text').textContent = `${skills[skillId].name} 升至 Lv.${newLevel}`;
+  document.getElementById('levelup-name').textContent = levelData.name;
+  modal.style.display = 'flex';
+  launchConfetti();
+  setTimeout(() => { modal.style.display = 'none'; }, 3000);
+}
+
+// ─── Stats Screen ────────────────────────────────────────────────────────────
+function renderStats() {
+  const stats = HabitAnalyzer.getWeeklyStats();
+  const habit = HabitAnalyzer.analyzeProductiveTime();
+
+  document.getElementById('stat-sessions').textContent = stats.totalSessions;
+  document.getElementById('stat-xp').textContent = stats.totalXP;
+  document.getElementById('stat-avg').textContent = stats.avgScore + '%';
+  document.getElementById('stat-days').textContent = stats.activeDays + ' 天';
+  document.getElementById('stat-streak').textContent = stats.streak + ' 天';
+  document.getElementById('stat-insight').textContent = habit.insight || '記錄更多任務以解鎖分析';
+
+  // Hour chart
+  renderHourChart(habit.hourStats);
+
+  // Badges
+  renderBadges();
+}
+
+function renderHourChart(hourStats) {
+  const container = document.getElementById('hour-chart');
+  if (!container) return;
+  container.innerHTML = '';
+  const hours = Object.keys(hourStats).sort((a, b) => a - b);
+  if (!hours.length) { container.textContent = '尚無數據'; return; }
+  const maxVal = Math.max(...Object.values(hourStats));
+  hours.forEach(h => {
+    const val = hourStats[h];
+    const bar = document.createElement('div');
+    bar.className = 'hour-bar';
+    const pct = Math.round((val / maxVal) * 100);
+    bar.innerHTML = `
+      <div class="hour-bar-fill" style="height:${pct}%;background:var(--color-primary)"></div>
+      <div class="hour-label">${h}時</div>
+    `;
+    bar.title = `${h}:00 平均 ${val} 分`;
+    container.appendChild(bar);
+  });
+}
+
+function renderBadges() {
+  const container = document.getElementById('badge-list');
+  if (!container) return;
+  container.innerHTML = '';
+  const allBadges = [];
+  Object.values(skills).forEach(sd => {
+    sd.levels.forEach(lvl => {
+      const sk = state.skills[sd.id];
+      const unlocked = sk && sk.level > lvl.level;
+      allBadges.push({ icon: lvl.badge, name: `${sd.name} ${lvl.name}`, unlocked });
+    });
+  });
+  allBadges.forEach(b => {
+    const el = document.createElement('div');
+    el.className = `badge-item ${b.unlocked ? 'unlocked' : 'locked'}`;
+    el.innerHTML = `<span class="badge-icon">${b.unlocked ? b.icon : '🔒'}</span><span class="badge-name">${b.name}</span>`;
+    container.appendChild(el);
+  });
+}
+
+// ─── Weekly Report ────────────────────────────────────────────────────────────
+function openWeeklyReport() {
+  const stats = HabitAnalyzer.getWeeklyStats();
+  const habit = HabitAnalyzer.analyzeProductiveTime();
+  const params = new URLSearchParams({
+    sessions: stats.totalSessions,
+    xp: stats.totalXP,
+    avg: stats.avgScore,
+    days: stats.activeDays,
+    streak: stats.streak,
+    insight: habit.insight || ''
+  });
+  window.open(`./weekly_report_template.html?${params}`, '_blank');
+}
+
+// ─── Theme Toggle ─────────────────────────────────────────────────────────────
+function initTheme() {
+  const dark = state.settings?.darkMode !== false;
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+}
+
+function toggleTheme() {
+  const curr = document.documentElement.getAttribute('data-theme');
+  const next = curr === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  if (!state.settings) state.settings = {};
+  state.settings.darkMode = next === 'dark';
+  saveState();
+  const btn = document.getElementById('theme-toggle');
+  if (btn) btn.textContent = next === 'dark' ? '☀️' : '🌙';
+}
+
+// ─── Nav ─────────────────────────────────────────────────────────────────────
+function navigate(screen) {
+  if (screen === 'home') { renderHome(); showScreen('home-screen'); }
+  else if (screen === 'stats') { renderStats(); showScreen('stats-screen'); }
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const active = document.querySelector(`.nav-btn[data-nav="${screen}"]`);
+  if (active) active.classList.add('active');
+}
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+async function init() {
+  initTheme();
+  showScreen('loading-screen');
+  await loadAllSkills();
+  renderHome();
+  showScreen('home-screen');
+
+  // Wire nav
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => navigate(btn.dataset.nav));
+  });
+
+  // Theme toggle
+  const themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+
+  // Back buttons
+  document.querySelectorAll('[data-back]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.back;
+      if (target === 'skill') { openSkill(currentSkill); }
+      else if (target === 'home') { navigate('home'); }
+      else { showScreen(target); }
+    });
+  });
+
+  // Task intro start
+  const startBtn = document.getElementById('start-quiz-btn');
+  if (startBtn) startBtn.addEventListener('click', beginQuiz);
+
+  // Result actions
+  document.getElementById('retry-btn')?.addEventListener('click', () => startTask(currentSkill, currentTask));
+  document.getElementById('back-to-skill-btn')?.addEventListener('click', () => openSkill(currentSkill));
+
+  // Hint button
+  document.getElementById('hint-btn')?.addEventListener('click', showHint);
+
+  // Weekly report
+  document.getElementById('weekly-report-btn')?.addEventListener('click', openWeeklyReport);
+
+  // Level up modal close
+  document.getElementById('levelup-modal')?.addEventListener('click', e => { e.currentTarget.style.display = 'none'; });
+
+  // Set nav active
+  document.querySelector('.nav-btn[data-nav="home"]')?.classList.add('active');
+}
+
+document.addEventListener('DOMContentLoaded', init);
+
+</script>
+</body>
+</html>
